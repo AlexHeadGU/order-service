@@ -22,7 +22,6 @@ func (c *Client) DB() *gorm.DB {
 }
 
 func NewClient(ctx context.Context, cfg section.RepositoryPostgres) (*Client, error) {
-
 	var u url.URL
 	u.Scheme = "postgres"
 	u.Host = cfg.Address
