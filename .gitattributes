@@ -1,1 +1,7 @@
-*.pb.go -diff
+* text=auto eol=lf
+Makefile text eol=lf
+*.go text eol=lf
+*.sql text eol=lf
+*.mod text eol=lf
+*.sum text eol=lf
+.env text eol=lf
