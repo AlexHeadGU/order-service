@@ -34,6 +34,6 @@ func main() {
 	proc := rprocessor.NewHTTP(healthHandler, cfg.Processor.WebServer)
 
 	if err := proc.Serve(); err != nil {
-		log.Printf("failed to start the server: %v", err)
+		log.Fatalf("failed to start the server: %v", err) //nolint:gocritic
 	}
 }

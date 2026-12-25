@@ -46,10 +46,10 @@ func NewClient(ctx context.Context, cfg section.RepositoryPostgres) (*Client, er
 
 	sqlDB.SetMaxOpenConns(10)
 
-	pingCtx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
+	pingCtx, cancel := context.WithTimeout(ctx, 2*time.Second)
 	defer cancel()
 	if err := sqlDB.PingContext(pingCtx); err != nil {
-		return nil, fmt.Errorf("PostgreSQL connection established: %w", err)
+		return nil, fmt.Errorf("failed to ping Postgres database: %w", err)
 	}
 
 	return &Client{db: db, cfg: cfg}, nil
