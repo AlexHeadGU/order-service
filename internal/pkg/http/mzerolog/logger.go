@@ -4,7 +4,7 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/AlexHeadGU/order-service/pkg/http/httph"
+	"github.com/AlexHeadGU/order-service/internal/pkg/http/httph"
 	"github.com/gin-gonic/gin"
 	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/log"

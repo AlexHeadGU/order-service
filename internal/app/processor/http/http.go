@@ -12,8 +12,8 @@ import (
 	rhandler "github.com/AlexHeadGU/order-service/internal/app/handler/http"
 	"github.com/AlexHeadGU/order-service/internal/app/processor"
 	"github.com/AlexHeadGU/order-service/internal/app/util"
-	"github.com/AlexHeadGU/order-service/pkg/http/httph"
-	"github.com/AlexHeadGU/order-service/pkg/http/mzerolog"
+	"github.com/AlexHeadGU/order-service/internal/pkg/http/httph"
+	mzerolog2 "github.com/AlexHeadGU/order-service/internal/pkg/http/mzerolog"
 	"github.com/gin-gonic/gin"
 	"github.com/rs/zerolog/log"
 )
@@ -28,7 +28,7 @@ func NewHTTP(hHealth rhandler.Health, cfg section.ProcessorWebServer) processor.
 	router := gin.New()
 	router.Use(
 		adaptRequestMiddleware(httph.NewErrorMiddleware()),
-		mzerolog.NewMiddleware(mzerolog.WithSkipper(util.IsFilteredHttpRoute)),
+		mzerolog2.NewMiddleware(mzerolog2.WithSkipper(util.IsFilteredHttpRoute)),
 		gin.Recovery(),
 	)
 	router.NoRoute(handleNotFound)
